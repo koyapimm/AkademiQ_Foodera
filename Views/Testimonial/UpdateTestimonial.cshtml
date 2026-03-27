@@ -1,0 +1,37 @@
+﻿@model AkademiQMongoDb.Dtos.TestimonialDto.GetTestimonialByIdDto
+@{
+    ViewData["Title"] = "UpdateTestimonial";
+    Layout = "~/Views/Admin/_AdminLayout.cshtml";
+}
+
+<div class="col-12 grid-margin stretch-card">
+    <div class="card">
+        <div class="card-body">
+            <h4 class="card-title">Referans Güncelleme Sayfası</h4>
+            <form method="post" class="forms-sample">
+                <div class=" form-group">
+                    <label>#</label>
+                    <input type="text" class="form-control" asp-for="TestimonialId" placeholder="#">
+                </div>
+                <div class=" form-group">
+                    <label>Referans Adı</label>
+                    <input type="text" class="form-control" asp-for="NameSurname" placeholder="Referans Adı">
+                </div>
+                <div class=" form-group">
+                    <label>Mesleği</label>
+                    <input type="text" class="form-control" asp-for="Position" placeholder="Mesleği">
+                </div>
+                <div class=" form-group">
+                    <label>Yorumu</label>
+                    <input type="text" class="form-control" asp-for="Description" placeholder="Yorumu">
+                </div>
+                <div class=" form-group">
+                    <label>Referans Görseli</label>
+                    <input type="text" class="form-control" asp-for="ImageUrl" placeholder="Referans Görseli">
+                </div>
+                <button type="submit" class="btn btn-primary mr-2">Güncelle</button>
+                <button class="btn btn-light">Vazgeç</button>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,69 @@
+@model AkademiQMongoDb.Dtos.OrderDto.GetOrderByIdDto
+@{
+    ViewData["Title"] = "UpdateOrder";
+    Layout = "~/Views/Admin/_AdminLayout.cshtml";
+}
+
+<div class="col-12 grid-margin stretch-card">
+    <div class="card">
+        <div class="card-body">
+            <h4 class="card-title">Sipariş Güncelle</h4>
+
+            <form asp-action="UpdateOrder" method="post" class="forms-sample">
+                <input type="hidden" asp-for="OrderId" />
+                <input type="hidden" asp-for="OrderDate" />
+                <input type="hidden" asp-for="ProductId" />
+                <input type="hidden" asp-for="TotalPrice" />
+
+                <div class="form-group">
+                    <label>Müşteri Adı</label>
+                    <input class="form-control" asp-for="CustomerName" />
+                </div>
+
+                <div class="form-group">
+                    <label>Müşteri Email</label>
+                    <input class="form-control" asp-for="CustomerEmail" />
+                </div>
+
+                <div class="form-group">
+                    <label>Adres</label>
+                    <input class="form-control" asp-for="Address" />
+                </div>
+
+                <div class="form-group">
+                    <label>Telefon</label>
+                    <input class="form-control" asp-for="Phone" />
+                </div>
+
+                <div class="form-group">
+                    <label>Ürün Adı</label>
+                    <input class="form-control" asp-for="ProductName" />
+                </div>
+
+                <div class="form-group">
+                    <label>Adet</label>
+                    <input class="form-control" asp-for="Quantity" type="number" />
+                </div>
+
+                <div class="form-group">
+                    <label>Birim Fiyat</label>
+                    <input class="form-control" asp-for="UnitPrice" type="number" step="0.01" />
+                </div>
+
+                <div class="form-group">
+                    <label>Durum</label>
+                    <select class="form-control" asp-for="Status">
+                        <option value="Pending">Pending</option>
+                        <option value="Approved">Approved</option>
+                        <option value="Rejected">Rejected</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary mr-2">Güncelle</button>
+                <button type="button" class="btn btn-light" onclick="window.history.back();">Vazgeç</button>
+            </form>
+        </div>
+    </div>
+</div>
+

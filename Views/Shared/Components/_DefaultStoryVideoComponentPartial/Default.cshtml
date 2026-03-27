@@ -1,0 +1,70 @@
+@using Microsoft.AspNetCore.WebUtilities
+@model AkademiQMongoDb.Dtos.StoryVideoDto.ResultStoryVideoDto
+
+@{
+    var videoUrl = string.IsNullOrWhiteSpace(Model?.VideoUrl) ? "https://www.youtube.com/watch?v=bZx8rPd-PKQ" : Model.VideoUrl;
+    var title = string.IsNullOrWhiteSpace(Model?.Title) ? "Lokanta Tanıtım Videosu" : Model.Title;
+    var desc = string.IsNullOrWhiteSpace(Model?.Description) ? "Lezzetin hikayesini izleyin." : Model.Description;
+    var bgImage = string.IsNullOrWhiteSpace(Model?.ImageUrl)
+        ? "https://images.unsplash.com/photo-1556911220-bff31c812dba?w=1600&q=80"
+        : Model.ImageUrl;
+
+    var embedId = "bZx8rPd-PKQ";
+    var vu = videoUrl.Trim();
+    if (Uri.TryCreate(vu, UriKind.Absolute, out var uri))
+    {
+        if (uri.Host.Contains("youtu.be", StringComparison.OrdinalIgnoreCase))
+        {
+            var seg = uri.AbsolutePath.Trim('/').Split('/').LastOrDefault();
+            if (!string.IsNullOrEmpty(seg))
+                embedId = seg;
+        }
+        else if (uri.Host.Contains("youtube.com", StringComparison.OrdinalIgnoreCase))
+        {
+            var q = QueryHelpers.ParseQuery(uri.Query);
+            if (q.TryGetValue("v", out var vids))
+            {
+                var id = vids.FirstOrDefault();
+                if (!string.IsNullOrEmpty(id))
+                    embedId = id;
+            }
+        }
+    }
+
+    var embedSrc = $"https://www.youtube.com/embed/{embedId}?rel=0&modestbranding=1";
+}
+
+<div class="container" style="padding-left: 15px; padding-right: 15px;">
+    @* style.css .video-action arka planı ../images/parallax/1.jpg — dosya yok; ImageUrl veya varsayılan CDN *@
+    <div class="video-action" style="background-image: url('@bgImage'); background-repeat: no-repeat; background-size: cover; background-position: center center; position: relative;">
+        <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(255,255,255,0.58); border-radius: 10px;"></div>
+        <div class="row text-center" style="position: relative; z-index: 1;">
+            <div class="col-xs-12">
+                <h1>@title</h1>
+                <p>@desc</p>
+                <br><br>
+                <a href="#" class="story-video-open" data-toggle="modal" data-target="#storyVideoModal" style="text-decoration: none; display: inline-block;">
+                    <div class="intro-video-pop">
+                        <i class="fa fa-play"></i> Videoyu İzle
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="storyVideoModal" tabindex="-1" role="dialog" aria-labelledby="storyVideoModalLabel">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header" style="border: none; padding-bottom: 0;">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Kapat"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="storyVideoModalLabel" style="display: none;">Video</h4>
+            </div>
+            <div class="modal-body" style="padding-top: 0;">
+                <div class="embed-responsive embed-responsive-16by9">
+                    <iframe class="embed-responsive-item" src="@embedSrc" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen title="Tanıtım videosu"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

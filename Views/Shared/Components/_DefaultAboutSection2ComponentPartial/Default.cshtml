@@ -1,0 +1,34 @@
+@model AkademiQMongoDb.Models.AboutSection2ViewModel
+
+@{
+    var section = Model.AboutSection2;
+    var img = string.IsNullOrWhiteSpace(section.ImageUrl) ? "https://images.unsplash.com/photo-1556911220-bff31c812dba?w=900&q=80" : section.ImageUrl;
+}
+
+<div class="intro intro-about2">
+    <div class="container">
+        <div class="row center-content">
+            <div class="col-md-5">
+                <h3>@(string.IsNullOrWhiteSpace(section.Title) ? "En iyi malzemelerle her şeyi el yapımı üretiyoruz." : section.Title)</h3>
+                <p>@(string.IsNullOrWhiteSpace(section.Description) ? "En iyi içeriklerle hazırlanmış lezzetli yemekler." : section.Description)</p>
+
+                <ul class="list">
+                    @foreach (var item in Model.AboutList)
+                    {
+                        var iconClass = string.IsNullOrWhiteSpace(item.IconUrl) ? "fa fa-check" : item.IconUrl;
+                        <li>
+                            <i class="@iconClass"></i>
+                            @item.Title
+                        </li>
+                    }
+                </ul>
+                <div class="space30"></div>
+                @* Learn More butonu kaldırıldı (case isteği) *@
+            </div>
+            <div class="col-md-7">
+                <img src="@img" class="pull-left img-responsive" alt="" />
+            </div>
+        </div>
+    </div>
+</div>
+

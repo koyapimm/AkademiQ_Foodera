@@ -1,0 +1,35 @@
+@model List<AkademiQMongoDb.Dtos.SocialMediaDto.ResultSocialMediaDto>
+
+<footer class="footer2" id="footer2">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12 footerP text-center">
+                <a href="#">Kayıt Ol</a>
+                <a href="#">Topluluk</a>
+                <a href="#">Ortaklık</a>
+                <a href="#faq">SSS</a>
+            </div>
+            <div class="footer-social space30 text-center">
+                @{
+                    var list = Model ?? new List<AkademiQMongoDb.Dtos.SocialMediaDto.ResultSocialMediaDto>();
+                }
+                @foreach (var item in list)
+                {
+                    if (item.IsActive)
+                    {
+                        var iconClass = string.IsNullOrWhiteSpace(item.Icon) ? "fa fa-link" : item.Icon;
+                        <a href="@item.Url" class="@iconClass"></a>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- Copyright -->
+<div class="footer-copy">
+    <div class="container">
+        &copy; 2026. Masya Restaurant. All rights reserved.
+    </div>
+</div>
+

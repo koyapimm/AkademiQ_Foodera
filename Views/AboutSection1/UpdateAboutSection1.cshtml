@@ -1,0 +1,36 @@
+@model AkademiQMongoDb.Dtos.AboutSection1Dto.GetAboutSection1ByIdDto
+@{
+    ViewData["Title"] = "UpdateAboutSection1";
+    Layout = "~/Views/Admin/_AdminLayout.cshtml";
+}
+
+<div class="col-12 grid-margin stretch-card">
+    <div class="card">
+        <div class="card-body">
+            <h4 class="card-title">AboutSection1 Güncelleme</h4>
+
+            <form asp-action="UpdateAboutSection1" method="post" class="forms-sample">
+                <input type="hidden" asp-for="AboutSection1Id" />
+
+                <div class="form-group">
+                    <label>Başlık</label>
+                    <input class="form-control" asp-for="Title" />
+                </div>
+
+                <div class="form-group">
+                    <label>Açıklama</label>
+                    <input class="form-control" asp-for="Description" />
+                </div>
+
+                <div class="form-group">
+                    <label>Görsel URL</label>
+                    <input class="form-control" asp-for="ImageUrl" />
+                </div>
+
+                <button type="submit" class="btn btn-primary mr-2">Güncelle</button>
+                <button type="button" class="btn btn-light" onclick="window.history.back();">Vazgeç</button>
+            </form>
+        </div>
+    </div>
+</div>
+

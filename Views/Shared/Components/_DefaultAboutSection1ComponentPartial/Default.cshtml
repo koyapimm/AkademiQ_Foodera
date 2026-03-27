@@ -1,0 +1,25 @@
+@model AkademiQMongoDb.Dtos.AboutSection1Dto.ResultAboutSection1Dto
+
+<div id="about" class="container">
+    @{
+        var img = string.IsNullOrWhiteSpace(Model.ImageUrl) ? "https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=900&q=80" : Model.ImageUrl;
+        var title = string.IsNullOrWhiteSpace(Model.Title) ? "Gerçek yemeği en iyi içeriklerle hazırlıyoruz." : Model.Title;
+        var desc = string.IsNullOrWhiteSpace(Model.Description) ? "Lorem ipsum..." : Model.Description;
+    }
+    <!-- About Section 1 -->
+    <div class="intro intro-about2">
+        <div class="container">
+            <div class="row center-content">
+                <div class="col-md-7 ">
+                    <img src="@img" class="pull-left img-responsive" alt="" />
+                </div>
+                <div class="col-md-5">
+                    <h3>@title</h3>
+                    <p>@desc</p>
+                    @* Learn More butonu kaldırıldı (case isteği) *@
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

@@ -1,0 +1,203 @@
+@model AkademiQMongoDb.Models.AdminDashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "~/Views/Admin/_AdminLayout.cshtml";
+    var ordersLabels = System.Text.Json.JsonSerializer.Serialize(Model.OrdersLast7DaysLabels);
+    var ordersData = System.Text.Json.JsonSerializer.Serialize(Model.OrdersLast7DaysCounts);
+    var subscriberLabels = System.Text.Json.JsonSerializer.Serialize(Model.SubscribersLast7DaysLabels);
+    var subscriberData = System.Text.Json.JsonSerializer.Serialize(Model.SubscribersLast7DaysCounts);
+}
+
+<div class="content-wrapper">
+    <div class="row">
+        <div class="col-lg-3 col-md-6 stretch-card grid-margin">
+            <div class="card bg-primary">
+                <div class="card-body">
+                    <p class="card-title text-white">Toplam Ürün</p>
+                    <h2 class="text-white">@Model.TotalProducts</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6 stretch-card grid-margin">
+            <div class="card bg-success">
+                <div class="card-body">
+                    <p class="card-title text-white">Toplam Sipariş</p>
+                    <h2 class="text-white">@Model.TotalOrders</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6 stretch-card grid-margin">
+            <div class="card bg-info">
+                <div class="card-body">
+                    <p class="card-title text-white">Bugün Gelen</p>
+                    <h2 class="text-white">@Model.TodayOrders</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6 stretch-card grid-margin">
+            <div class="card bg-danger">
+                <div class="card-body">
+                    <p class="card-title text-white">Toplam Abone</p>
+                    <h2 class="text-white">@Model.TotalSubscribers</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6 stretch-card grid-margin">
+            <div class="card bg-warning">
+                <div class="card-body">
+                    <p class="card-title text-white">Bekleyen Sipariş</p>
+                    <h2 class="text-white">@Model.PendingOrders</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6 stretch-card grid-margin">
+            <div class="card bg-dark">
+                <div class="card-body">
+                    <p class="card-title text-white">Toplam Ciro</p>
+                    <h2 class="text-white">₺@Model.TotalRevenue</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6 stretch-card grid-margin">
+            <div class="card bg-secondary">
+                <div class="card-body">
+                    <p class="card-title text-white">Ortalama Sipariş</p>
+                    <h2 class="text-white">₺@Model.AverageOrderAmount</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-lg-6 grid-margin">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title">Son 7 Gün Sipariş Grafiği</h4>
+                    <canvas id="ordersChart" height="120"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6 grid-margin">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title">Son 7 Gün Abonelik Grafiği</h4>
+                    <canvas id="subscribersChart" height="120"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-2">
+        <div class="col-lg-6 grid-margin">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title">Son 5 Sipariş</h4>
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Müşteri</th>
+                                    <th>Ürün</th>
+                                    <th>Tutar</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var o in Model.LatestOrders)
+                                {
+                                    <tr>
+                                        <td>@o.CustomerName</td>
+                                        <td>@o.ProductName</td>
+                                        <td>@o.TotalPrice</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                    <a href="/Order/OrderList" class="btn btn-inverse-primary btn-fw mt-2">Tümünü Gör</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6 grid-margin">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title">Son 5 Abone</h4>
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Email</th>
+                                    <th>Tarih</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var s in Model.LatestSubscribers)
+                                {
+                                    <tr>
+                                        <td>@s.Email</td>
+                                        <td>@s.CreatedDate.ToString("dd.MM.yyyy")</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                    <a href="/Subscribe/SubscribeList" class="btn btn-inverse-success btn-fw mt-2">Tümünü Gör</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="~/template/vendors/js/vendor.bundle.base.js"></script>
+<script>
+    window.addEventListener('load', () => {
+        const ordersChartLabels = @Html.Raw(ordersLabels);
+        const ordersChartData = @Html.Raw(ordersData);
+        const subscribersChartLabels = @Html.Raw(subscriberLabels);
+        const subscribersChartData = @Html.Raw(subscriberData);
+
+        new Chart(document.getElementById("ordersChart"), {
+            type: 'bar',
+            data: {
+                labels: ordersChartLabels,
+                datasets: [{
+                    label: 'Sipariş Adedi',
+                    data: ordersChartData,
+                    backgroundColor: 'rgba(54, 162, 235, 0.5)',
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true
+            }
+        });
+
+        new Chart(document.getElementById("subscribersChart"), {
+            type: 'line',
+            data: {
+                labels: subscribersChartLabels,
+                datasets: [{
+                    label: 'Abone Adedi',
+                    data: subscribersChartData,
+                    fill: false,
+                    backgroundColor: 'rgba(255, 99, 132, 0.5)',
+                    borderColor: 'rgba(255, 99, 132, 1)',
+                    borderWidth: 2,
+                    tension: 0.3
+                }]
+            },
+            options: {
+                responsive: true
+            }
+        });
+    });
+</script>
+

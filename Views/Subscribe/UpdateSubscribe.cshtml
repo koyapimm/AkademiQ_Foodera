@@ -1,0 +1,27 @@
+@model AkademiQMongoDb.Dtos.SubscribeDto.GetSubscribeByIdDto
+@{
+    ViewData["Title"] = "UpdateSubscribe";
+    Layout = "~/Views/Admin/_AdminLayout.cshtml";
+}
+
+<div class="col-12 grid-margin stretch-card">
+    <div class="card">
+        <div class="card-body">
+            <h4 class="card-title">Abone Güncelle</h4>
+
+            <form asp-action="UpdateSubscribe" method="post" class="forms-sample">
+                <input type="hidden" asp-for="SubscribeId" />
+                <input type="hidden" asp-for="CreatedDate" />
+
+                <div class="form-group">
+                    <label>Email</label>
+                    <input class="form-control" asp-for="Email" />
+                </div>
+
+                <button type="submit" class="btn btn-primary mr-2">Güncelle</button>
+                <button type="button" class="btn btn-light" onclick="window.history.back();">Vazgeç</button>
+            </form>
+        </div>
+    </div>
+</div>
+

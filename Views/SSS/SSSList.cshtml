@@ -1,0 +1,54 @@
+@model List<AkademiQMongoDb.Dtos.SSSDto.ResultSSSDto>
+@{
+    ViewData["Title"] = "SSSList";
+    Layout = "~/Views/Admin/_AdminLayout.cshtml";
+    int i = 0;
+}
+
+<div class="col-lg-12 grid-margin stretch-card">
+    <div class="card">
+        <div class="card-body">
+            <h4 class="card-title">SSS Listesi</h4>
+
+            <div class="table-responsive pt-3">
+                <table class="table table-bordered">
+                    <colgroup>
+                        <col style="width:2.75rem" />
+                        <col />
+                        <col />
+                        <col style="width:6rem" />
+                        <col style="width:5.5rem" />
+                        <col style="width:5.5rem" />
+                    </colgroup>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Soru</th>
+                            <th>Cevap</th>
+                            <th>Durum</th>
+                            <th>Sil</th>
+                            <th>Güncelle</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            i++;
+                            <tr>
+                                <td>@i</td>
+                                <td>@item.Question</td>
+                                <td>@item.Answer</td>
+                                <td>@(item.IsActive ? "Aktif" : "Pasif")</td>
+                                <td><a href="/SSS/DeleteSSS/@item.SSSId" class="btn btn-inverse-danger btn-fw">Sil</a></td>
+                                <td><a href="/SSS/UpdateSSS/@item.SSSId" class="btn btn-inverse-warning btn-fw">Güncelle</a></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+                <br />
+                <a href="/SSS/CreateSSS" class="btn btn-inverse-info btn-fw">Yeni SSS Ekle</a>
+            </div>
+        </div>
+    </div>
+</div>
+

@@ -1,0 +1,37 @@
+﻿@model AkademiQMongoDb.Entities.Testimonial
+@{
+    ViewData["Title"] = "CreateTestimonial";
+    Layout = "~/Views/Admin/_AdminLayout.cshtml";
+}
+
+<div class="col-12 grid-margin stretch-card">
+    <div class="card">
+        <div class="card-body">
+            <h4 class="card-title">Referans Ekleme Sayfası</h4>
+
+            @* Use the tag helper form instead of plain HTML form for asp-for to work correctly *@
+            <form asp-action="CreateTestimonial" method="post" class="forms-sample">
+                <div class="form-group">
+                    <label>Referans Adı</label>
+                    <input type="text" class="form-control" asp-for="NameSurname" placeholder="Referans Adı" />
+                </div>
+                <div class="form-group">
+                    <label>Referans Mesleği</label>
+                    <input type="text" class="form-control" asp-for="Position" placeholder="Meslek" />
+                </div>
+                <div class="form-group">
+                    <label>Referans Görseli</label>
+                    <input type="text" class="form-control" asp-for="ImageUrl" placeholder="Referans Görseli" />
+                </div>
+                <div class="form-group">
+                    <label>Referans Yorumu</label>
+                    <textarea class="form-control" asp-for="Description" placeholder="Yorum"></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary mr-2">Kaydet</button>
+                <button type="button" class="btn btn-light" onclick="window.history.back();">Vazgeç</button>
+            </form>
+        </div>
+    </div>
+</div>
+

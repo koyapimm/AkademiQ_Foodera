@@ -1,0 +1,25 @@
+@model List<AkademiQMongoDb.Dtos.FeatureDto.ResultFeatureDto>
+@{
+    var first = Model != null && Model.Count > 0 ? Model[0] : null;
+    var image = string.IsNullOrWhiteSpace(first?.ImageUrl) ? "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200&q=80" : first.ImageUrl;
+    // Şablondaki ../images/bg/3.jpg repoda yok; hero arka planını çalışan URL ile veriyoruz (sol metin okunaklı kalsın diye hafif gradient).
+}
+
+<div class="intro intro3" style='background-image: linear-gradient(to right, rgba(255,255,255,0.93) 0%, rgba(255,255,255,0.82) 38%, rgba(255,255,255,0.25) 100%), url("@image"); background-repeat: no-repeat; background-size: cover; background-position: center;'>
+    <div class="container">
+        <div class="row center-content">
+            <div class="col-md-5 col-sm-6">
+                <h3>@(string.IsNullOrWhiteSpace(first?.Title) ? "İyi yemek seçimleri iyi bir yatırımdır." : first.Title)</h3>
+                <p>@(string.IsNullOrWhiteSpace(first?.Description) ? "En iyi içeriklerle gerçek lezzet." : first.Description)</p>
+                <div class="space30"></div>
+                <div class="dual-btn">
+                    <a href="#explore" class="btn btn-lg btn-primary page-scroll">Sipariş Ver <span class="fa fa-shopping-basket"></span></a> &nbsp; &nbsp;
+                    <a href="#about" class="btn btn-lg btn-default btn-border page-scroll">Daha Fazla <i class=" ilmosys-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="col-md-7 col-sm-6 no-padding">
+                <img src="@image" class="img-responsive" alt="feature-image" style="max-height:420px; margin:0 auto;" />
+            </div>
+        </div>
+    </div>
+</div>

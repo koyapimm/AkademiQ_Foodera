@@ -1,0 +1,39 @@
+@model AkademiQMongoDb.Dtos.SSSDto.CreateSSSDto
+@{
+    ViewData["Title"] = "CreateSSS";
+    Layout = "~/Views/Admin/_AdminLayout.cshtml";
+}
+
+<div class="col-12 grid-margin stretch-card">
+    <div class="card">
+        <div class="card-body">
+            <h4 class="card-title">SSS Ekle</h4>
+
+            <form asp-action="CreateSSS" method="post" class="forms-sample">
+                <div class="form-group">
+                    <label>Soru</label>
+                    <input class="form-control" asp-for="Question" />
+                </div>
+                <div class="form-group">
+                    <label>Cevap</label>
+                    <textarea class="form-control" asp-for="Answer" rows="4"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Sıra (Order)</label>
+                    <input class="form-control" asp-for="Order" type="number" />
+                </div>
+                <div class="form-group">
+                    <label>Aktif</label>
+                    <select class="form-control" asp-for="IsActive">
+                        <option value="true">Aktif</option>
+                        <option value="false">Pasif</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary mr-2">Kaydet</button>
+                <button type="button" class="btn btn-light" onclick="window.history.back();">Vazgeç</button>
+            </form>
+        </div>
+    </div>
+</div>
+

@@ -1,0 +1,162 @@
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+
+@await Component.InvokeAsync("_DefaultHeadComponentPartial")
+
+<body id="home">
+    <div class="body">
+
+        <!-- HEADER -->
+        @await Component.InvokeAsync("_DefaultNavbarComponentPartial")
+
+
+        <!-- Home -->
+        @await Component.InvokeAsync("_DefaultFeatureComponentPartial")
+        
+
+        <!-- Stats -->
+        @await Component.InvokeAsync("_DefaultStatisticComponentPartial")
+
+
+        <!-- About Us -->
+        @await Component.InvokeAsync("_DefaultAboutSection1ComponentPartial")
+        @await Component.InvokeAsync("_DefaultAboutSection2ComponentPartial")
+        <div class="space80"></div>
+
+        @await Component.InvokeAsync("_DefaultStoryVideoComponentPartial")
+
+
+        <!--Products-->
+        @await Component.InvokeAsync("_DefaultProductComponentPartial")
+        <div class="space100"></div>
+
+        <!-- Testimonials -->
+        @await Component.InvokeAsync("_DefaultTestimonialComponentPartial")
+
+        @await Component.InvokeAsync("_DefaultSSSComponentPartial")
+
+        <!-- PARALLAX -->
+        <section class="parallax-content2 parallax2 text-center" data-stellar-background-ratio="0.4">
+            <div class="overlay"></div>
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12">
+                        <h4>Her gün, tutkuyla çalışan ekibimiz tarafından taze hazırlanır.</h4>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- PARALLAX -->
+        <section class="text-center">
+            <div class="cta-wrap subscribe-elt2 ">
+                <div class="container">
+                    <div class="col-md-12">
+                        <h1>Hemen abone olun! <br> Newsletter'la %25 indirim kazanın.</h1>
+                        <p>Sınırlı süreli kampanya. Kredi kartı gerektirmez.</p>
+
+                        <form class="intro-newsletter" action="/Subscribe/SubscribeNow" id="invite" method="POST">
+                            <div class="row">
+                                <div class="col-md-8">
+                                    <input class="e-mail" placeholder="E-posta adresiniz" name="Email" id="eaddress" type="email" required>
+                                </div>
+                                <div class="col-md-4">
+                                    <button class="btn btn-primary btn-block" type="submit">Abone Ol</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="space80"></div>
+
+        @await Component.InvokeAsync("_DefaultFooterComponentPartial")
+
+
+
+        <div class="modal fade" id="modalContactForm" tabindex="-1" role="dialog" data-toggle="myModalLabel" aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header text-center">
+
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                        <div class="cf2-wrap">
+
+                            <h2>Siparişinizi oluşturun</h2>
+
+                            <div class="clearfix space40"></div>
+                            <form class="positioned" name="sentMessage" id="contactForm" action="/Order/OrderNow" method="post">
+                                <div class="row">
+
+                                    <div class="col-md-6 col-sm-6">
+                                        <input name="CustomerName" id="senderName" placeholder="Ad Soyad" required type="text">
+                                    </div>
+                                    <div class="col-md-6 col-sm-6">
+                                        <input name="CustomerEmail" id="senderEmail" placeholder="E-posta Adresi" required type="email">
+                                    </div>
+                                </div>
+
+                                <input name="Address" id="address" placeholder="Adres" required type="text">
+
+                                <input name="Phone" id="phone" placeholder="Telefon" required type="number">
+
+                                <!-- Sipariş ile ilgili ürün bilgileri Product component'inden doldurulacak -->
+                                <input type="hidden" id="ProductId" name="ProductId" value="" />
+                                <input type="hidden" id="ProductName" name="ProductName" value="" />
+                                <input type="hidden" id="Quantity" name="Quantity" value="1" />
+                                <input type="hidden" id="UnitPrice" name="UnitPrice" value="0" />
+
+
+
+                                <button type="submit" class="btn btn-primary btn-ico">Sipariş Gönder<i class="fa fa-paper-plane-o"></i></button>
+                            </form>
+                            <div id="sendingMessage" class="statusMessage">
+                                <p><i class="fa fa-spin fa-cog"></i> Gönderiliyor, lütfen bekleyin...</p>
+                            </div>
+                            <div id="successMessage" class="successmessage">
+                                <p><span class="success-ico"></span> Siparişiniz alındı. En kısa sürede size dönüş yapacağız.</p>
+                            </div>
+                            <div id="failureMessage" class="errormessage">
+                                <p><span class="error-ico"></span> Gönderim sırasında bir sorun oluştu. Lütfen tekrar deneyin.</p>
+                            </div>
+                            <div id="incompleteMessage" class="statusMessage">
+                                <p><i class="fa fa-warning"></i> Göndermeden önce lütfen tüm alanları doldurun.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        document.addEventListener("click", function (e) {
+            const btn = e.target.closest(".order-product-btn");
+            if (!btn) return;
+
+            const setValue = (id, value) => {
+                const el = document.getElementById(id);
+                if (el) el.value = value ?? "";
+            };
+
+            setValue("ProductId", btn.getAttribute("data-product-id"));
+            setValue("ProductName", btn.getAttribute("data-product-name"));
+            setValue("UnitPrice", btn.getAttribute("data-unit-price"));
+            setValue("Quantity", btn.getAttribute("data-quantity") || "1");
+        });
+    </script>
+
+    @await Component.InvokeAsync("_DefaultScriptComponentPartial")
+</body>
+
+</html>

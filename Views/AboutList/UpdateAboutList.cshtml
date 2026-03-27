@@ -1,0 +1,30 @@
+@model AkademiQMongoDb.Dtos.AboutListDto.GetAboutListByIdDto
+@{
+    ViewData["Title"] = "UpdateAboutList";
+    Layout = "~/Views/Admin/_AdminLayout.cshtml";
+}
+
+<div class="col-12 grid-margin stretch-card">
+    <div class="card">
+        <div class="card-body">
+            <h4 class="card-title">AboutList Güncelle</h4>
+
+            <form asp-action="UpdateAboutList" method="post" class="forms-sample">
+                <input type="hidden" asp-for="AboutListId" />
+
+                <div class="form-group">
+                    <label>Başlık</label>
+                    <input class="form-control" asp-for="Title" />
+                </div>
+                <div class="form-group">
+                    <label>Ikon URL</label>
+                    <input class="form-control" asp-for="IconUrl" />
+                </div>
+
+                <button type="submit" class="btn btn-primary mr-2">Güncelle</button>
+                <button type="button" class="btn btn-light" onclick="window.history.back();">Vazgeç</button>
+            </form>
+        </div>
+    </div>
+</div>
+
