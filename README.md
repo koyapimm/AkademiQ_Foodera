@@ -201,17 +201,6 @@ Admin: `wwwroot/template/...` altındaki admin CSS.
 
 ---
 
-## 📢 LinkedIn (kopyala-yapıştır)
-
-Foodera case’ini **.NET 8 MVC** ve **MongoDB** ile tamamladım. Arayüz **ViewComponent** ile modüler; veri **DTO** ve **AutoMapper** ile yönetiliyor. Admin’de tam **CRUD**, dashboard’da **grafik** ve özet listeler var. Ana sayfada sipariş ve abonelik akışları veritabanına yazılıyor.
-
-**Repo:** https://github.com/koyapimm/AkademiQ_Foodera  
-
-Etiketler: **AkademiQ** · **Eğitmen (Münire Çelikbilek)** · **Murat Hoca**  
-*Made in Münire Çelikbilek*
-
----
-
 ## 🙏 Teşekkürler
 
 - **M&Y Yazılım Eğitim Akademi Danışmanlık** — case ve eğitim süreci için  
